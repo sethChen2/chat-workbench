@@ -8,6 +8,8 @@
 密钥提取（只读内存扫描） → 本地库快照 → SQLCipher 解密 → 明文 SQLite 归档 → 阅读 / 搜索 / 导出
 ```
 
+**下载即用（Windows 10/11 x64）**：[Chat Workbench 0.5.0 安装包](https://github.com/sethChen2/chat-workbench/releases/latest) · 约 88 MB · 免装 Python / Node · 无需管理员权限
+
 ## 功能一览
 
 - **一键备份**：自动认账号（含数据目录被 OneDrive 重定向或搬到其它盘的情况）、取密钥、快照、解密、入库；微信 4.x 与 QQ NT 两条独立链路。
@@ -51,13 +53,16 @@
 | `chat-workbench/src/` | TypeScript：`main`（IPC、路径发现、侧车通信）、`preload`、`renderer`（界面） |
 | `chat-workbench/scripts/` | `build-sidecar.ps1` 等构建脚本 |
 | `chat-workbench/.github/workflows/` | 发布流程 |
-| `docs/` | 设计说明与对抗性审查记录 |
 
 > `research/`、`scratch/` 等目录是本机研究脚本与临时产物，含本机路径与真实账号信息，**不随仓库发布**（`.gitignore` 已排除）。
 
 ## 快速开始
 
-**直接使用**：在 `chat-workbench/releases/<版本>/` 下取 `Chat Workbench Setup <版本>.exe`（发布产物不进版本库，可在 Releases 页或本地构建获得），按向导安装。运行前请让微信 / QQ 保持登录状态。
+**直接下载安装（推荐）**
+
+- 安装包：[Releases · 最新版](https://github.com/sethChen2/chat-workbench/releases/latest) → `Chat Workbench Setup 0.5.0.exe`（约 88 MB，SHA256 见同页 `SHA256SUMS.txt`）
+- 双击安装向导即可使用，**不需要 Python / Node，也不需要管理员权限**
+- 使用前请让微信 4.x 或 QQ NT 保持**登录并运行**（密钥只从运行中的客户端内存里只读一次）；系统盘留出约 2 倍聊天数据的空间，备份结束会自动清理
 
 **从源码构建**：
 
