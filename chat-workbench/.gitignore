@@ -1,0 +1,25 @@
+node_modules/
+out/
+dist/
+release/
+release-*/
+releases/
+*.blockmap
+builder-debug.yml
+*.log
+.DS_Store
+Thumbs.db
+
+# Local data and secrets must never be committed.
+*.db
+*.sqlite
+*.sqlite3
+*.key
+keys/
+secrets/
+.sidecar/
+sidecar/__pycache__/
+sidecar/build/
+sidecar/dist/
+.env
+.env.local

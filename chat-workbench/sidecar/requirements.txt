@@ -1,0 +1,5 @@
+sqlcipher3-wheels==0.5.7
+# zstandard 0.26 dropped Python 3.10, while the README only asks for 3.10+.
+# Pin per interpreter so `pip install -r` works on both without guesswork.
+zstandard==0.25.0; python_version < "3.11"
+zstandard==0.26.0; python_version >= "3.11"

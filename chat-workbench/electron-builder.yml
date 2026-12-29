@@ -1,0 +1,37 @@
+{
+  "appId": "dev.chatworkbench.app",
+  "productName": "Chat Workbench",
+  "electronDist": "node_modules/electron/dist",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "out/**"
+  ],
+  "extraResources": [
+    {
+      "from": "sidecar/dist",
+      "to": "sidecar",
+      "filter": ["**/*"]
+    }
+  ],
+  "asar": true,
+  "win": {
+    "icon": "build/icon.ico",
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      }
+    ]
+  },
+  "nsis": {
+    "installerIcon": "build/icon.ico",
+    "uninstallerIcon": "build/icon.ico",
+    "installerHeaderIcon": "build/icon.ico",
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "shortcutName": "Chat Workbench"
+  }
+}

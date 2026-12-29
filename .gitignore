@@ -1,0 +1,36 @@
+# 依赖与构建产物
+node_modules/
+out/
+dist/
+*.log
+.DS_Store
+Thumbs.db
+
+# 发布产物：安装包归档在 chat-workbench/releases/，不进版本库
+chat-workbench/releases/
+chat-workbench/release-*/
+chat-workbench/release/
+chat-workbench/sidecar/build/
+chat-workbench/sidecar/dist/
+
+# 本地数据与敏感信息（聊天记录、密钥绝不入库）
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.key
+keys/
+secrets/
+.sidecar/
+.env
+.env.local
+
+# 临时区 / 工作台内部数据 / 本机截图
+scratch/
+.workbuddy/
+.screenshots/
+
+# 本机研究脚本：含本机路径、真实账号与本机数据库密钥，绝不入库
+research/
+*.miora
