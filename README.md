@@ -1,5 +1,10 @@
 # Chat Workbench
 
+**Windows 用户点这里下载安装包 → [Releases · 最新版](https://github.com/sethChen2/chat-workbench/releases/latest)**（在 **Assets** 里点 `Chat.Workbench.Setup.<版本>.exe`，约 88 MB）
+
+> [!WARNING]
+> 页面右上角绿色的 **Code → Download ZIP** 下载的是**源码**，解压后没有安装程序，需要在 Node + Python 环境里自行编译（见下方「从源码构建」）。想直接使用，请点上面的 Releases 链接。目前最新是 `v0.5.0`，安装包文件名 `Chat.Workbench.Setup.0.5.0.exe`。
+
 把**你自己账号**的微信 4.x / QQ NT 聊天记录，完整整理到本机离线归档里：打开就能读、能搜，想保存时按聊天、时间范围和内容类型导出成 HTML / CSV / TXT / Markdown / JSON / JSONL。
 
 所有解析都在你自己的电脑上完成，没有服务器、没有上传。
@@ -51,9 +56,10 @@
 
 ### Windows 一键安装（推荐）
 
-1. 从 [Releases](https://github.com/sethChen2/chat-workbench/releases/latest) 下载 `Chat Workbench Setup <版本>.exe`（约 88 MB，SHA256 见同页 `SHA256SUMS.txt`）
-2. 双击安装。**不需要 Python / Node，也不需要管理员权限**
-3. 打开软件 → 选微信或 QQ → 自动识别账号 → 点「一键备份」
+1. 打开 [Releases · 最新版](https://github.com/sethChen2/chat-workbench/releases/latest)
+2. 拉到页面下方 **Assets** 区域，点 `Chat.Workbench.Setup.<版本>.exe`（约 88 MB；同一区域的 `SHA256SUMS.txt` 可校验）——**不是**右上角的 `Code → Download ZIP`
+3. 双击安装。**不需要 Python / Node，也不需要管理员权限**
+4. 打开软件 → 选微信或 QQ → 自动识别账号 → 点「一键备份」
 
 运行前请让微信 4.x 或 QQ NT 保持**登录并运行**（密钥要从运行中的客户端内存里只读一次）。系统盘留出约为聊天数据 2 倍的可用空间，备份完成会自动清理。
 
@@ -70,6 +76,9 @@ npx electron-builder --win nsis "-c.directories.output=releases/<版本>"
 自测（纯合成数据，不接触真实客户端）：`python sidecar\selftest.py`。细节见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 常见问题
+
+**下载了 ZIP，解压后找不到安装程序？**
+那是源码包。安装包在 [Releases](https://github.com/sethChen2/chat-workbench/releases/latest) 的 **Assets** 里，文件名形如 `Chat.Workbench.Setup.0.5.0.exe`。
 
 **提示没有找到账号？**
 先确认客户端已登录并正在运行；仍找不到就用「手动选择目录」，指向 `xwechat_files` 或 `Tencent Files`。
